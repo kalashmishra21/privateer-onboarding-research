@@ -1,0 +1,42 @@
+name: Tour content
+on:
+  pull_request:
+    paths:
+      - 'tour/**'
+      - 'browser-checks/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'TOUR_HUMAN_VALIDATION.md'
+      - '.github/workflows/tour.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tour/**'
+      - 'browser-checks/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'TOUR_HUMAN_VALIDATION.md'
+      - '.github/workflows/tour.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tour-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '26'
+      - name: Lesson, evidence and link contracts
+        run: python3 -m unittest discover -s tour/tests -p 'test_*.py' -v
+      - name: Browser module syntax
+        run: node --check tour/app.js
