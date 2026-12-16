@@ -1,0 +1,19 @@
+title: Educational Fixture License Presence
+metadata:
+  id: EDU.Fixture
+  type: ControlCatalog
+  version: "0.1.0"
+  description: Synthetic local fixture for learning Privateer result semantics; not a compliance standard.
+  author:
+    id: kalashmishra21
+    name: Kalash Mishra
+    type: Human
+controls:
+  - id: EDU.Fixture.C01
+    title: Record a local license file
+    objective: Show whether a synthetic local fixture has a nonempty LICENSE file.
+    assessment-requirements:
+      - id: EDU.Fixture.C01.AR01
+        text: The synthetic fixture MUST contain a nonempty LICENSE file.
+        applicability: [training]
+        state: Active

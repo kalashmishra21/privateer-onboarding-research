@@ -1,0 +1,47 @@
+{
+  "schema": "privateer-educational-scenarios/v2",
+  "catalog": "EDU.Fixture",
+  "requirement": "EDU.Fixture.C01.AR01",
+  "applicability": [
+    "training"
+  ],
+  "scenarios": [
+    {
+      "id": "license-present",
+      "fixture": "fixtures/present",
+      "evidence_file": "LICENSE",
+      "sha256": "42419fb3c618720f26a2a7311a962751407cad3886bf765491f155488fcb8a6a",
+      "expected_result": "Passed",
+      "expected_core_exit": 0,
+      "expected_debug_exit": 0
+    },
+    {
+      "id": "license-missing",
+      "fixture": "fixtures/missing",
+      "evidence_file": "README.md",
+      "sha256": "704ec485a2c9acc903ea1a4d8e37a80056ded224ceab5f9a76b1d31fa18a8104",
+      "expected_result": "Failed",
+      "expected_core_exit": 1,
+      "expected_debug_exit": 0
+    },
+    {
+      "id": "license-empty",
+      "fixture": "fixtures/empty",
+      "evidence_file": "LICENSE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_result": "Failed",
+      "expected_core_exit": 1,
+      "expected_debug_exit": 0
+    }
+  ],
+  "version_lock": {
+    "research_base_sha": "75fa78dc4e470988f4561e9329990f37f476569a",
+    "core_sha": "678dfe8b1dde8ac40dc4478c36ce0f474f9fe59b",
+    "sdk": "v1.36.0",
+    "gemara": "v0.13.0",
+    "go": "go1.27.5",
+    "plugin": "0.1.0-research",
+    "catalog": "0.1.0",
+    "vcs_modified": true
+  }
+}
