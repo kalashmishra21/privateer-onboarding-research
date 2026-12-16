@@ -1,0 +1,40 @@
+{
+  "schema": "privateer-uncertainty/v1",
+  "core_sha": "678dfe8b1dde8ac40dc4478c36ce0f474f9fe59b",
+  "sdk": "v1.36.0",
+  "sdk_tag_sha": "c6dd62629965f792b5f492d8e59ddddf6bc92f31",
+  "gemara": "v0.13.0",
+  "go": "go1.27.5",
+  "plugin": "0.1.0-research",
+  "catalog": "0.1.0",
+  "catalog_id": "EDU.Fixture",
+  "requirement": "EDU.Fixture.C01.AR01",
+  "scenarios": [
+    {
+      "id": "license-missing",
+      "fixture": "fixtures/missing",
+      "evidence_file": "README.md",
+      "sha256": "704ec485a2c9acc903ea1a4d8e37a80056ded224ceab5f9a76b1d31fa18a8104",
+      "result": "Failed",
+      "confidence": "High",
+      "message_prefix": "directory listing contains no LICENSE file",
+      "exits": {
+        "debug": 0,
+        "core": 1
+      }
+    },
+    {
+      "id": "license-directory",
+      "fixture": "fixtures/directory",
+      "evidence_file": "LICENSE/README.md",
+      "sha256": "1f49ba176d074d34076d8d786cffd71612b3149ff403afad9089f6d403f530ce",
+      "result": "NeedsReview",
+      "confidence": "Low",
+      "message_prefix": "LICENSE was listed but could not be read:",
+      "exits": {
+        "debug": 0,
+        "core": 1
+      }
+    }
+  ]
+}

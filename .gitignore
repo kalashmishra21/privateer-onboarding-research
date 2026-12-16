@@ -32,3 +32,12 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Research outputs and Python caches
+__pycache__/
+*.py[cod]
+coverage.out
+*.log
+experiments/
+replay.*/
+ci-clean.*/

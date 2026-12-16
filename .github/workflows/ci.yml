@@ -1,0 +1,49 @@
+name: Research checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: research-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      GOWORK: "off"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: true
+      - name: Check module tidiness
+        run: go mod tidy -diff
+      - name: Check synthetic scenario hashes and oracle
+        run: python3 scripts/scenarios.py validate
+      - name: Check uncertainty fixture inventory and oracle
+        run: python3 scripts/replay_boundary.py --check-fixtures
+      - name: Check local lesson artifact links
+        run: python3 scripts/check_lesson_links.py
+      - name: Check Go formatting
+        run: test -z "$(gofmt -l plugin/*.go)"
+      - name: Test plugin with race detector
+        run: go test -race ./...
+      - name: Test evidence comparator contracts
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Vet plugin
+        run: go vet ./...
+      - name: Build plugin
+        run: |
+          mkdir -p "$RUNNER_TEMP/privateer-research-build"
+          go build -o "$RUNNER_TEMP/privateer-research-build/" ./...
