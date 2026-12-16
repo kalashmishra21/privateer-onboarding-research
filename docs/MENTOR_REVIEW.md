@@ -1,0 +1,15 @@
+# Mentor review brief — independent prototype
+
+Problem: newcomers must connect CLI setup, plugin execution and SDK authoring while interpreting results honestly. The official mentorship description proposes a Tour with running plugins first and building them second. This independent prototype is preparation for discussion, not an approved deliverable.
+
+What exists: 24 structured lessons with distinct exercises; static responsive interface; source-derived configuration walkthrough; simulated prediction lab; curated evidence explorer with ten rows from two pinned human experiments; source-linked troubleshooting; architecture-to-lesson map; contribution guidance; research, design and maintainer review pages. The real educational Go plugin and original research remain intact. The research PR was merged to the personal repository and CI reported success. On Dec 16 2026 the human ran the Tour content checks (5/5) and Playwright (18/18; desktop/tablet/mobile 6/6 each); JavaScript syntax and Git integrity checks also passed. Hosted deployment, separate accessibility review and participant testing remain pending.
+
+Method: use synthetic local fixtures with declared expected results, preserve exact version/source hashes, compare direct debug and CORE, retain failures. Missing LICENSE was Failed/High and a directory-valued LICENSE was Needs Review/Low in the fresh human replay. The first comparator failed because JSON serialized `NeedsReview` as `Needs Review`; it was corrected and the later replay passed. This is one machine and one plugin, with no learner-effectiveness evidence.
+
+Curriculum: CLI installation → discovery/trust → local install → configuration → run → results/recovery, then SDK architecture → generator → catalog/loader/typed steps → result semantics → testing → release. Browser simulation teaches prediction; local human commands supply execution fidelity. Static site avoids a hosted execution service and package runtime dependencies. Compatibility updates are manual and versioned.
+
+Feedback sought: (1) Is the order of result semantics versus exit status right for beginners? (2) Which official plugin idioms should be taught before generation? (3) Is a static simulation plus local protocol sufficient for a first iteration? (4) Which release combinations should be officially supported? (5) Which lesson should be shortened or split after usability sessions? These are review questions, not claims that mentors have responded.
+
+The dedicated review route links curriculum, four design questions, architecture, compatibility, provenance, friction and the content update procedure. It gives a preparation-only command and points to the separate human validation pack for actual replay. It summarizes historical evidence without claiming that the current release pair was run.
+
+Next: complete a separate accessibility review, deploy a human-controlled preview, and run the prepared voluntary newcomer study before revising from observed confusion. No participant results, hosted URL or maintainer approval exist.

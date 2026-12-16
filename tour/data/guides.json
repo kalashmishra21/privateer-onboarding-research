@@ -1,0 +1,141 @@
+{
+  "schema": "privateer-guides/v1",
+  "sourceContext": "CORE 599b709; SDK 8156a2f; educational research plugin; 2026-12-16 UTC",
+  "configurations": [
+    {
+      "id": "single",
+      "title": "One synthetic target",
+      "summary": "The target chooses the local educational plugin and its catalog. Replace both absolute paths before any human run; this browser does not validate YAML.",
+      "yaml": "write-directory: /absolute/path/outside/repo/results\noutput: json\ntargets:\n  fixture:\n    plugin: local/fixture-license\n    policy:\n      catalogs: [EDU.Fixture]\n      applicability: [training]\n    vars:\n      fixture_root: /absolute/path/to/repo/fixtures/present\n",
+      "status": "SOURCE-DERIVED TEMPLATE \u2014 HUMAN RUN NOT PERFORMED",
+      "fixture": "present"
+    },
+    {
+      "id": "override",
+      "title": "Two targets with an override",
+      "summary": "Top-level fixture_root supplies the default. The missing target overrides it without changing the present target. Replace paths before human execution.",
+      "yaml": "write-directory: /absolute/path/outside/repo/results\noutput: json\nvars:\n  fixture_root: /absolute/path/to/repo/fixtures/present\ntargets:\n  present:\n    plugin: local/fixture-license\n    policy:\n      catalogs: [EDU.Fixture]\n      applicability: [training]\n  missing:\n    plugin: local/fixture-license\n    policy:\n      catalogs: [EDU.Fixture]\n      applicability: [training]\n    vars:\n      fixture_root: /absolute/path/to/repo/fixtures/missing\n",
+      "status": "SOURCE-DERIVED TEMPLATE \u2014 HUMAN RUN NOT PERFORMED",
+      "fixture": "present + missing"
+    }
+  ],
+  "fields": [
+    {
+      "name": "write-directory",
+      "meaning": "Where CORE writes result files. Choose an external, writable directory for a human run.",
+      "source": "https://github.com/privateerproj/pvtr/blob/599b709ee8d99cc68ef0d26f9f3701c5202cbc42/docs/cli/pvtr_run.md"
+    },
+    {
+      "name": "output",
+      "meaning": "Selects the result format; this exercise requests JSON.",
+      "source": "https://github.com/privateerproj/pvtr/blob/599b709ee8d99cc68ef0d26f9f3701c5202cbc42/docs/cli/pvtr_run.md"
+    },
+    {
+      "name": "targets.<name>.plugin",
+      "meaning": "Identifies the installed plugin for that named target.",
+      "source": "https://github.com/privateerproj/privateer-sdk/blob/8156a2f74d114e00992fbc9287c9aa754e518801/config/config.go"
+    },
+    {
+      "name": "policy.catalogs / applicability",
+      "meaning": "Selects the educational catalog and applicability labels for the target.",
+      "source": "https://github.com/privateerproj/privateer-sdk/blob/8156a2f74d114e00992fbc9287c9aa754e518801/config/config.go"
+    },
+    {
+      "name": "vars.fixture_root",
+      "meaning": "Passes the synthetic fixture directory to the educational plugin; a target value overrides a top-level default.",
+      "source": "https://github.com/privateerproj/privateer-sdk/blob/8156a2f74d114e00992fbc9287c9aa754e518801/config/config.go"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "binary",
+      "title": "The CLI cannot find a plugin binary",
+      "status": "DOCUMENTED GUIDANCE \u2014 NOT TOUR TESTED",
+      "symptom": "A local run reports a missing installed plugin or binary path.",
+      "cause": "The binary was built but not installed at the CLI binaries path, or a different binaries path is selected.",
+      "recovery": "Inspect the selected binaries path and `pvtr -b \"$BIN\" list --installed`. Install the reviewed local binary into that same path.",
+      "source": "https://privateerproj.com/how-to/troubleshoot/",
+      "lesson": "cli-05-install-the-learning-plugin"
+    },
+    {
+      "id": "config",
+      "title": "Configuration validation reports a target or policy problem",
+      "status": "SOURCE-SUPPORTED GUIDANCE \u2014 NOT TOUR TESTED",
+      "symptom": "`pvtr config validate -c config.yml` reports a finding.",
+      "cause": "A target plugin, catalog ID or policy field may not match the installed plugin.",
+      "recovery": "Read the specific finding; compare the target plugin coordinate and catalog ID with the installed list and educational catalog. Re-run validation before assessment.",
+      "source": "https://github.com/privateerproj/pvtr/blob/599b709ee8d99cc68ef0d26f9f3701c5202cbc42/docs/cli/pvtr_config_validate.md",
+      "lesson": "cli-07-validate-before-running"
+    },
+    {
+      "id": "result",
+      "title": "Exit 0 but the requirement is Failed",
+      "status": "HISTORICAL HUMAN OBSERVATION",
+      "symptom": "Direct debug completed with exit 0 while JSON reported Failed or Needs Review.",
+      "cause": "The debug process status and requirement assessment answer different questions.",
+      "recovery": "Inspect the serialized requirement result, confidence and diagnostic; compare the route-specific exit separately.",
+      "source": "https://github.com/kalashmishra21/privateer-onboarding-research/blob/49072552abb0291a03e09d51ddb066046476d495/reports/research-report.md",
+      "lesson": "cli-11-exit-codes-and-routes"
+    },
+    {
+      "id": "uncertain",
+      "title": "A LICENSE entry exists but content is uncertain",
+      "status": "HISTORICAL HUMAN OBSERVATION",
+      "symptom": "A directory named LICENSE yields Needs Review with Low confidence.",
+      "cause": "Listing succeeded but the entry could not be read as file content.",
+      "recovery": "Check that the synthetic fixture has a regular LICENSE file. Preserve the read error as uncertainty instead of calling it an observed absence.",
+      "source": "https://github.com/kalashmishra21/privateer-onboarding-research/blob/49072552abb0291a03e09d51ddb066046476d495/reports/research-report.md",
+      "lesson": "sdk-09-needs-review"
+    }
+  ],
+  "architecture": [
+    {
+      "name": "CLI",
+      "description": "Selects a target and starts its installed plugin.",
+      "lesson": "cli-01-privateer-in-one-run",
+      "source": "https://privateerproj.com/reference/cli/"
+    },
+    {
+      "name": "Configuration",
+      "description": "Names each target, plugin, policy and variables.",
+      "lesson": "cli-06-targets-and-configuration",
+      "source": "https://github.com/privateerproj/privateer-sdk/blob/8156a2f74d114e00992fbc9287c9aa754e518801/config/config.go"
+    },
+    {
+      "name": "Plugin",
+      "description": "The Go binary uses the SDK to register and run evaluation suites.",
+      "lesson": "sdk-01-plugin-architecture",
+      "source": "https://privateerproj.com/how-to/build-a-plugin/"
+    },
+    {
+      "name": "Loader",
+      "description": "Collects observations before a step decides a result.",
+      "lesson": "sdk-06-loader-and-payload",
+      "source": "https://privateerproj.com/how-to/build-a-plugin/"
+    },
+    {
+      "name": "Typed payload",
+      "description": "Carries data and collection errors into the typed step.",
+      "lesson": "sdk-06-loader-and-payload",
+      "source": "https://github.com/privateerproj/privateer-sdk/tree/8156a2f74d114e00992fbc9287c9aa754e518801/pluginkit"
+    },
+    {
+      "name": "Catalog",
+      "description": "Defines the requirement ID that the suite maps to a step. It is a definition, not a runtime stage.",
+      "lesson": "sdk-05-catalog-and-requirement",
+      "source": "https://privateerproj.com/reference/plugin-catalog/"
+    },
+    {
+      "name": "Evaluation step",
+      "description": "Interprets the payload and returns result, diagnostic and confidence for that requirement.",
+      "lesson": "sdk-07-typed-evaluation-step",
+      "source": "https://privateerproj.com/how-to/build-a-plugin/"
+    },
+    {
+      "name": "Result",
+      "description": "Serializes the assessment; CORE process status is a separate observation.",
+      "lesson": "cli-09-read-a-result-file",
+      "source": "https://privateerproj.com/reference/output-schema/"
+    }
+  ]
+}

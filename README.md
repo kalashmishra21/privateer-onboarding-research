@@ -1,46 +1,39 @@
-# Evidence driven Privateer onboarding research
+# Tour of Privateer — independent learning prototype
 
-Independent exploratory work by Kalash Mishra. This repository is **not** an official Privateer or OpenSSF implementation, tutorial, certification or approved mentorship deliverable. Its local plugin evaluates only synthetic fixtures.
+An independent, static learning prototype by Kalash Mishra for understanding Privateer from the first CLI run to a first SDK plugin. It is **not** an official Privateer or OpenSSF product or an approved mentorship deliverable. The browser presents educational simulations and curated human-run evidence; it never executes Go, shell commands, or Privateer binaries.
 
-## Current extension: uncertainty without permission changes
+The [Tour](tour/index.html) contains 24 sequential lessons in two tracks, a source-derived configuration walkthrough, a prediction lab, an architecture view linked to lessons, an evidence explorer, source-linked troubleshooting, contribution guidance and a maintainer review page. The existing read-only educational Go plugin and three-fixture research remain in `plugin/`, `fixtures/`, `scenarios/` and `scripts/`. The additional directory fixture teaches why an observed missing file is Failed while unreadable content is Needs Review. The official [CLI](https://github.com/privateerproj/pvtr) and [SDK](https://github.com/privateerproj/privateer-sdk) are separate projects.
 
-The new [research report](reports/research-report.md) and [design](docs/UNCERTAINTY_DESIGN.md) extend the existing plugin with a directory-valued LICENSE fixture, loader regression tests and a human-run capture pack. **Human validation has confirmed the focused loader test, 11 original quality gates, 22 corrected Python tests, and the four preserved assessment artifacts. The fresh corrected replay passed all four observations, and all 11 final quality gates passed on December 16, 2026.** The older observations below describe the December 13 snapshot only; the December 16 boundary results are documented separately. Start with the [human validation pack](HUMAN_VALIDATION.md); it now contains complete focused, quality and replay commands.
+## Local preview
 
-## Purpose
+Serve the static directory over HTTP; direct `file://` loading cannot fetch JSON modules. **Human-run only:**
 
-The [Winter–Spring 2027 Privateer mentorship](https://openssf.org/blog/2026/12/04/apply-now-openssf-winter-spring-2027-mentorship-opportunities/) proposes a guided path from first CLI run to first SDK plugin. The [official first run documentation](https://privateerproj.com/tutorials/first-run/) and [plugin guide](https://privateerproj.com/developer-reference/build-a-plugin/) already teach those tasks. This research asks a narrower question: can a versioned offline fixture and explicit expected result help a learner distinguish configuration, plugin evaluation and CLI result interpretation?
+```bash
+cd /absolute/path/to/privateer-onboarding-research/tour
+python3 -m http.server 8080 --bind 127.0.0.1
+# Open http://127.0.0.1:8080/
+```
 
-## What is here
+Serving the site requires no npm install or build step; it has no site-runtime package dependencies, database, authentication, or runtime secrets. The separate browser-check harness has a pinned Playwright dependency and lockfile, which are not deployed. The interface uses native ES modules, CSS and browser localStorage. Configuration downloads are educational templates with paths that a human must replace; they do not execute Privateer. Lesson examples distinguish pinned source, historical observations and commands that still need human execution. The static architecture is an intentional small first release; see [design decisions](docs/PRODUCT_DECISIONS.md).
 
-- `plugin/`: a read-only Go plugin using SDK `AddReferenceCatalogs`, a typed assessment step and a synthetic LICENSE presence requirement.
-- `fixtures/` and `scenarios/`: three original fixed-file fixtures and a separate directory-valued boundary fixture, each with its own versioned oracle.
-- `scripts/scenarios.py`: checks fixture hashes and renders local config files in a human-chosen output directory.
-- `scripts/compare_evidence.py`: compares human-recorded direct plugin and Core-managed results without executing either program.
-- `lessons/`: a CLI track followed by an SDK track. Each lesson has an objective, source anchors, expected behavior, an exercise and verification steps.
-- `docs/RESEARCH_DESIGN.md` and `docs/TECHNICAL_REPORT.md`: protocol, overlap, evidence status and limitations.
-- `HUMAN_VALIDATION.md`: exact commands for the human who owns runtime testing.
+## Study and validation status
 
-## Version pins and status
+Historical human results are tied to their original pins. The final human replay of the uncertainty experiment recorded four oracle agreements, 11/11 local quality gates, 22 Python regressions, 31 artifact hashes and 35 source input hashes. Personal research [PR #1](https://github.com/kalashmishra21/privateer-onboarding-research/pull/1) was merged and its reported Research checks run succeeded. See the [research report](reports/research-report.md) and [provenance notes](docs/PUBLIC_EVIDENCE.md). The first comparator failure remains part of the record.
 
-| Component | Pin | Status |
-| --- | --- | --- |
-| CORE source | `678dfe8b1dde8ac40dc4478c36ce0f474f9fe59b` | Human-built and used in single and multi-target replay |
-| SDK plugin dependency | `v1.36.0` | Confirmed in preserved binary metadata |
-| SDK source inspected | `0fc806b6058cf319b33ff3da40f307b9b2429d2b` | Source inspected |
-| Gemara | `v0.13.0` | Confirmed in preserved binary metadata |
-| Go | `1.27.4` minimum | Human used Go 1.27.5 on Linux amd64 |
-| Plugin and educational catalog | `0.1.0-research` and `0.1.0` | Human replay: six single-target and two multi-target assessments; earlier CI equivalents passed |
+**Human validation, 2026-12-16:** 5/5 Tour content tests passed; JavaScript syntax and Git integrity checks passed; the Playwright suite passed 18/18 (six each on desktop, tablet and mobile) in 11.2 seconds with exit status 0. These checks cover the recorded source snapshot; no agent ran them. A separate accessibility audit, participant study, hosted deployment and deployed URL remain pending. `tour/data/evidence.json` contains curated metadata from private raw records, not those raw files. A result hash points to an original private JSON artifact; it is not the hash of the curated public row.
 
-CORE pins SDK `v1.36.0` in its `go.mod`. A local SDK source checkout does not change that dependency. The human generated `go.sum` with `go mod tidy`. The first binary had `vcs.modified=true` and no captured source patch. A later fresh replay preserved a pre-build source patch and command transcript; see the technical report.
+## Where to look
 
-## Start here
+- [Curriculum and objectives](docs/TOUR_CURRICULUM.md)
+- [Guided configuration and troubleshooting](docs/CLI_ONBOARDING.md)
+- [Maintainer review brief](docs/MENTOR_REVIEW.md)
+- [CLI onboarding and friction](docs/CLI_ONBOARDING.md)
+- [SDK idioms and generator exercise](docs/SDK_IDIOMS.md)
+- [Research method and claim map](docs/TOUR_RESEARCH.md)
+- [Product and architecture decisions](docs/PRODUCT_DECISIONS.md)
+- [Version compatibility](docs/COMPATIBILITY.md)
+- [Usability protocol](docs/USABILITY_PROTOCOL.md)
+- [Maintainer and deployment guide](docs/MAINTAINER_DEPLOYMENT.md)
+- [Human validation](TOUR_HUMAN_VALIDATION.md)
 
-Read `docs/RESEARCH_DESIGN.md` and the six-run findings in `docs/TECHNICAL_REPORT.md`, then follow `HUMAN_VALIDATION.md`. The human observed Passed/Passed for the present fixture and Failed/Failed for the missing and empty fixtures across debug and CORE. Debug exited 0 for every fixture; CORE exited 0, 1 and 1. Preserved artifacts and records are in the private session directory. The human passed all 15 comparator regression tests and seven research CI command equivalents in a clean-source export. The historical records still fail the provenance gate because their build-time source hash is unknown. The human ran the fresh replay comparator successfully with exit 0. Run it with `python3 scripts/compare_evidence.py <records.json> --session-root <session-directory>`.
-
-## Method and limitations
-
-The observation is a scenario and route pair. Compare the same fixture through direct plugin debug and `pvtr run`, recording exact versions, command, working directory, result, exit status, hashes and redaction. The comparator reports missing evidence and mismatches, not a success rate. This does not evaluate legal license validity, signature verification, real repositories, learner performance or production readiness. The official Core end to end suite already checks a local generated plugin; this protocol focuses on documented expectations and reusable evidence for onboarding.
-
-## References and license
-
-[Privateer CORE](https://github.com/privateerproj/pvtr), [Privateer SDK](https://github.com/privateerproj/privateer-sdk), [example plugin](https://github.com/privateerproj/plugin-example), [generator templates](https://github.com/privateerproj/plugin-generator-templates), [Gemara](https://gemara.openssf.org/), and [Tour of Go](https://go.dev/tour/). Existing Apache-2.0 `LICENSE` applies to the repository's code and docs. Synthetic fixture LICENSE content is test data, not a grant or compliance assertion. AI assistance was used to prepare this private research prototype; human review and validation are required before any publication.
+The repository retains Apache-2.0 licensing. Educational fixtures do not certify license compliance. AI assistance was used in preparing this prototype; human review, execution and publication are required. Official documentation and source are credited in [the source register](docs/SOURCES.md).
